@@ -1,57 +1,59 @@
 # Cakes To Bake
 
-A responsive static website for **Cakes To Bake**, featuring custom cake creations, ordering information, bakery highlights, and customer-focused sections.
+A responsive static website for **Cakes To Bake**, a home bakery making custom birthday, bento and kids' cakes. Visitors can browse the cakes and order through WhatsApp or Instagram.
 
-## Project Structure
+## Features
+
+- Cake gallery with category filters
+- GSAP entrance and scroll animations, turned off for visitors who prefer reduced motion
+- Responsive layout with a mobile-friendly menu
+- Automatic light and dark themes
+- WhatsApp and Instagram ordering links, plus a floating order button
+- Description, share tags and bakery structured data
+
+## Built with
+
+HTML, CSS, JavaScript, [GSAP](https://gsap.com) 3.13.0 with ScrollTrigger (loaded from cdnjs), and Google Fonts. There is no build step.
+
+## Project structure
 
 ```text
 cakestobake-source/
-├── index.html
-├── style.css
-└── images/
-    ├── img-01.jpg
-    ├── img-02.jpg
-    ├── img-03.jpg
-    ├── img-04.jpg
-    ├── img-05.jpg
-    ├── img-06.jpg
-    ├── img-07.jpg
-    ├── img-08.jpg
-    └── img-09.jpg
+├── index.html    Page content
+├── style.css     Styles and themes
+├── script.js     Filters and animations
+└── images/       Cake photos, logo, favicons and web manifest
 ```
 
-## Preview Locally
+## Run locally
 
-Open `cakestobake-source/index.html` directly in a browser, or run a local static server:
-
-```powershell
+```bash
 cd cakestobake-source
 python -m http.server 4173
 ```
 
-Then visit `http://localhost:4173`.
+Open `http://localhost:4173`. An internet connection is needed for the fonts and animations.
+
+## Update the content
+
+**Add a cake:** put the photo in `images/`, then copy a `<figure class="pic">` block in `index.html`. Update the image path, `width`, `height`, `alt` text, caption and `data-cat`.
+
+`data-cat` accepts `birthday`, `kids`, `bento` or `celebration`.
+
+**Change the WhatsApp number:** search `index.html` for `919343620260` and replace every occurrence.
 
 ## Deploy with GitHub Pages
 
-1. Push this repository to GitHub.
-2. Open **Settings** > **Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose the repository branch and `/ (root)` as the folder.
-5. Move or copy the contents of `cakestobake-source` into the repository root, then commit and push.
+GitHub Pages can publish a branch only from `/ (root)` or `/docs`, so the simplest option is to move the site files to the root:
 
-Alternatively, configure a GitHub Actions workflow to publish `cakestobake-source` as the Pages source.
+```bash
+git mv cakestobake-source/* .
+git commit -m "Move site to repository root"
+git push
+```
 
-## Features
+Then open **Settings > Pages**, choose **Deploy from a branch**, select the `Cakes` branch and `/ (root)`, and save.
 
-- Responsive desktop and mobile design
-- Cake gallery with local image assets
-- About and bakery highlights sections
-- Instagram and WhatsApp ordering links
-- Automatic light and dark color theme support
-- Sticky navigation and a floating WhatsApp order button
+After moving the files, skip the `cd` step when running locally.
 
-## Technologies
-
-- HTML5
-- CSS3
-- Responsive CSS layouts
+Once the site is live, set `og:image` in `index.html` to the photo's full `https://` address so share previews can load it.
