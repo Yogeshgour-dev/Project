@@ -2,8 +2,10 @@
   --bg: #fff5f9;
   --surface: #fff;
   --text: #4d2139;
-  --muted: #94667e;
-  --pink: #ff5fa2;
+  --muted: #825670;
+  --pink: #c2246b;
+  --btn: #c2246b;
+  --wa: #0b7a43;
   --pink2: #ffd0e4;
   --lav: #e8dcff;
   --gold: #f4b860;
@@ -86,7 +88,7 @@ h2,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, var(--pink), #ff8fc0);
+  background: var(--btn);
   color: #fff;
   padding: 14px 30px;
   border-radius: 99px;
@@ -142,9 +144,25 @@ nav .btn {
   padding: 9px 20px;
   font-size: 0.9rem;
 }
-@media (max-width: 640px) {
+@media (max-width: 700px) {
+  nav {
+    flex-wrap: wrap;
+    border-radius: 24px;
+    row-gap: 6px;
+  }
+  nav .links {
+    display: contents;
+  }
   nav a.l {
-    display: none;
+    order: 1;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+    padding: 6px 0;
+    font-size: 0.78rem;
+  }
+  html {
+    scroll-padding-top: 130px;
   }
 }
 .hero {
@@ -179,7 +197,7 @@ nav .btn {
   margin: 18px 0 14px;
 }
 .hero h1 span {
-  background: linear-gradient(90deg, var(--pink), var(--gold));
+  background: linear-gradient(90deg, var(--pink), #c4561c);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -394,7 +412,7 @@ h2 {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink), var(--gold));
+  background: var(--btn);
   color: #fff;
   margin-bottom: 10px;
   font-weight: 700;
@@ -408,7 +426,7 @@ h2 {
 .final {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #ff7ab8, #c9a4ff);
+  background: linear-gradient(135deg, #b81e64, #6f46b8);
   border-radius: 38px;
   text-align: center;
   padding: 56px 22px;
@@ -421,9 +439,9 @@ h2 {
 .final p {
   margin: 10px 0 24px;
 }
-.final .btn {
+.final .btn:not(.wa) {
   background: #fff;
-  color: #d6307f;
+  color: #b81e64;
 }
 footer {
   text-align: center;
@@ -449,7 +467,6 @@ footer {
     text-align: center;
     justify-items: center;
   }
-  .pstats,
   .pbtn {
     justify-content: center;
   }
@@ -478,24 +495,6 @@ footer {
   margin: 10px 0;
   font-weight: 500;
 }
-.pstats {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-  margin: 12px 0;
-}
-.pstats div {
-  text-align: center;
-}
-.pstats b {
-  display: block;
-  font-size: 1.25rem;
-  color: var(--pink);
-}
-.pstats span {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
 .pbtn {
   display: flex;
   gap: 10px;
@@ -513,7 +512,8 @@ footer {
   justify-content: center;
   flex-wrap: wrap;
 }
-.hl div {
+.hl a {
+  text-decoration: none;
   text-align: center;
   font-size: 0.78rem;
   color: var(--muted);
@@ -554,30 +554,15 @@ footer {
   text-align: left;
   position: relative;
 }
-.love .card:before {
-  content: "❝";
-  position: absolute;
-  right: 20px;
-  top: 6px;
-  font-size: 3rem;
-  color: var(--pink2);
-}
 .love h3 {
   margin: 8px 0 4px;
-}
-.stars {
-  letter-spacing: 3px;
-  color: var(--gold);
-  text-align: center;
-  font-size: 1.3rem;
-  margin-top: 26px;
 }
 .rv {
   text-align: center;
   margin-top: 12px;
 }
 .btn.wa {
-  background: #25d366;
+  background: var(--wa);
   color: #fff;
 }
 .wafab {
@@ -599,4 +584,18 @@ footer {
 .stepcta {
   text-align: center;
   margin-top: 24px;
+}
+a:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
 }
