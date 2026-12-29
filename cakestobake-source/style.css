@@ -599,3 +599,39 @@ a:focus-visible {
     transition: none !important;
   }
 }
+.pic[hidden],
+.filters[hidden] {
+  display: none;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.filters button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 18px;
+  border: 2px solid var(--pink2);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.filters button[aria-pressed="true"] {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: #fff;
+}
+nav {
+  transition:
+    padding 0.25s,
+    box-shadow 0.25s;
+}
+nav.small {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  box-shadow: var(--shadow);
+}

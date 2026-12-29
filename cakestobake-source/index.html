@@ -221,10 +221,33 @@
         <section id="cakes">
           <h2>Our Sweet Creations</h2>
           <p class="sub">A little peek at what we've baked ✨</p>
+          <div class="filters" role="group" aria-label="Filter cakes" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" data-filter="birthday" aria-pressed="false">
+              Birthday
+            </button>
+            <button type="button" data-filter="kids" aria-pressed="false">
+              Kids &amp; 1st birthday
+            </button>
+            <button type="button" data-filter="bento" aria-pressed="false">
+              Bento
+            </button>
+            <button
+              type="button"
+              data-filter="celebration"
+              aria-pressed="false"
+            >
+              Celebrations
+            </button>
+          </div>
           <div class="gal">
-            <figure class="pic">
+            <figure class="pic" data-cat="kids">
               <img
                 src="images/img-05.jpg"
+                width="420"
+                height="545"
                 alt="Safari 1st Birthday 🦁"
                 loading="lazy"
               />
@@ -232,9 +255,11 @@
                 <b>Safari 1st Birthday 🦁</b><span>Two-tier jungle theme</span>
               </figcaption>
             </figure>
-            <figure class="pic">
+            <figure class="pic" data-cat="celebration">
               <img
                 src="images/img-06.jpg"
+                width="420"
+                height="556"
                 alt="Char Dham Rose Cake 🌹"
                 loading="lazy"
               />
@@ -242,9 +267,11 @@
                 <b>Char Dham Rose Cake 🌹</b><span>Fresh pink roses</span>
               </figcaption>
             </figure>
-            <figure class="pic">
+            <figure class="pic" data-cat="bento">
               <img
                 src="images/img-04.jpg"
+                width="420"
+                height="502"
                 alt="Bento Couple Cake 💕"
                 loading="lazy"
               />
@@ -252,9 +279,11 @@
                 <b>Bento Couple Cake 💕</b><span>Mini cake for two</span>
               </figcaption>
             </figure>
-            <figure class="pic">
+            <figure class="pic" data-cat="birthday">
               <img
                 src="images/img-07.jpg"
+                width="420"
+                height="666"
                 alt="Choco Butterfly Cake 🦋"
                 loading="lazy"
               />
@@ -263,9 +292,11 @@
                 ><span>Dripping choco ganache</span>
               </figcaption>
             </figure>
-            <figure class="pic">
+            <figure class="pic" data-cat="birthday">
               <img
                 src="images/img-08.jpg"
+                width="420"
+                height="594"
                 alt="Rainbow Teddy Cake 🌈"
                 loading="lazy"
               />
@@ -273,9 +304,11 @@
                 <b>Rainbow Teddy Cake 🌈</b><span>Blue two-tier fun</span>
               </figcaption>
             </figure>
-            <figure class="pic">
+            <figure class="pic" data-cat="kids">
               <img
                 src="images/img-02.jpg"
+                width="420"
+                height="550"
                 alt="Fairy Wings Cake 🧚"
                 loading="lazy"
               />
@@ -283,9 +316,11 @@
                 <b>Fairy Wings Cake 🧚</b><span>1st birthday magic</span>
               </figcaption>
             </figure>
-            <figure class="pic">
+            <figure class="pic" data-cat="birthday">
               <img
                 src="images/img-03.jpg"
+                width="420"
+                height="504"
                 alt="Pink Teddy Butterfly Cake 🧸"
                 loading="lazy"
               />
@@ -294,9 +329,11 @@
                 ><span>Ombré pink &amp; gold</span>
               </figcaption>
             </figure>
-            <figure class="pic">
+            <figure class="pic" data-cat="birthday">
               <img
                 src="images/img-09.jpg"
+                width="420"
+                height="278"
                 alt="Pink Fairy Cake 🧚‍♀️"
                 loading="lazy"
               />
@@ -500,5 +537,8 @@
       rel="noopener"
       >💬 <span>Order</span></a
     >
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="Script.js"></script>
   </body>
 </html>
